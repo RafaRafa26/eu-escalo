@@ -82,6 +82,23 @@ scripts/         ← scripts avulsos (ex.: captura de fixtures)
 **Tarefas:** script `scripts/fase0.mjs` que chama a instância pública do transfermarkt-api respeitando o limite dela: lista de clubes da Premier League, elenco de um time e, para um jogador, perfil, estatísticas, lesões e carreira na seleção; salvar as respostas JSON como fixtures em `src/transfermarkt/__fixtures__/`; anotar formato, campos, mapeamento de posição e custo em requisições.
 **Pronto quando:** as respostas estão salvas, o mapeamento de posição está definido e a cobertura de estatísticas e lesões está confirmada (riscos 1 e 6 medidos).
 
+**Resultado (30/11/2026) — concluída.** Fixtures do Arsenal e do Declan Rice em `src/transfermarkt/__fixtures__/`; rodar de novo com `node scripts/fase0.mjs [time_id] [jogador_id]`.
+- **Estatísticas:** vêm preenchidas para a carreira inteira (49 linhas para o Rice, 2015–2026), uma por temporada × competição × clube. A fonte calcula a partir das partidas, e só competições de clube entram. `seasonId` é o ano de início (`"2026"` = 2026/27). Existe linha com 0 jogos (relacionado e não jogou), o que deve ser filtrado ou somado na Fase 4.
+- **Lesões:** vêm preenchidas (tipo, início, fim, dias, jogos perdidos), 15 por página, da mais recente para a mais antiga.
+- **Seleção:** `/national_career` e o perfil (`nationalTeam`) dizem qual seleção o jogador **defende hoje**, o que é útil para o risco 5. No elenco do Arsenal, 11 de 24 jogadores têm dupla nacionalidade.
+- **Elenco:** uma chamada traz nome, foto, posição detalhada, nascimento, nacionalidades, altura, pé, contrato e valor de mercado, sem campos vazios no teste.
+- **Mapeamento de posição** (14 posições da fonte, pela categoria que a própria fonte define):
+
+| Posição no Transfermarkt | Categoria da fonte | Nosso grupo |
+|---|---|---|
+| Goalkeeper | Goalkeeper | GOL |
+| Sweeper, Centre-Back, Left-Back, Right-Back | Defender | DEF |
+| Defensive, Central, Left, Right, Attacking Midfield | Midfielder | MEI |
+| Left Winger, Right Winger, Second Striker, Centre-Forward | Striker | ATA |
+
+- **Custo (risco 6):** 6 chamadas ao nosso serviço. Por trás, o serviço faz ao Transfermarkt: elenco = N + 3 requisições (N = jogadores; ele busca o histórico de transferências de cada um), lista de clubes da liga = 3, perfil = 2, estatísticas = 2, seleção = 2, lesões = 1. Importar uma liga de 20 times ≈ 600 requisições ao Transfermarkt, então precisa ser espaçada.
+- **Bloqueio (risco 1):** a instância pública roda no Fly.io (nuvem) e respondeu sem bloqueio, um bom sinal. A confirmação definitiva vem na Fase 1, com a nossa instância.
+
 ### Fase 1 — Walking skeleton: um time real na tela, em produção
 **Objetivo:** provar Next.js → transfermarkt-api → Supabase → Vercel de ponta a ponta.
 **Tarefas:** decidir a hospedagem e subir nossa instância do transfermarkt-api; criar projeto Next.js + Supabase; tabelas `liga`, `time`, `jogador`; server action "importar time" (busca na fonte se não estiver no banco); página `/times/[id]` listando jogadores; deploy na Vercel com variáveis de ambiente e proteção por senha (risco 2).
