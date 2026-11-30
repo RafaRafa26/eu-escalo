@@ -1,4 +1,4 @@
-# Arquitetura — Elenco dos Sonhos (nome provisório)
+# Arquitetura — Eu Escalo
 
 ## O quê e para quem
 App web pessoal para montar elencos de clubes e convocações de seleções a partir dos elencos reais, com dados do Transfermarkt. Cada elenco nasce como cópia do elenco real e a partir daí é livre: liberar, contratar e definir titulares e reservas, com desempenho na temporada e histórico de lesões para apoiar as escolhas. Uso exclusivo do Rafael, por diversão.
