@@ -1,0 +1,497 @@
+{
+  "updatedAt": "2026-11-30T03:41:14.002481",
+  "id": "11",
+  "players": [
+    {
+      "id": "262749",
+      "name": "David Raya",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/262749-1780663789.jpg",
+      "position": "Goalkeeper",
+      "shirtNumber": 1,
+      "isCaptain": false,
+      "dateOfBirth": "1995-09-15",
+      "age": 31,
+      "nationality": [
+        "Spain"
+      ],
+      "currentClub": null,
+      "height": 186,
+      "foot": "right",
+      "joinedOn": "2024-07-04",
+      "signedFrom": "Brentford FC",
+      "contract": "2028-06-30",
+      "marketValue": 30000000
+    },
+    {
+      "id": "542586",
+      "name": "Illan Meslier",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/542586-1795554871.jpg",
+      "position": "Goalkeeper",
+      "shirtNumber": 30,
+      "isCaptain": false,
+      "dateOfBirth": "2000-03-02",
+      "age": 26,
+      "nationality": [
+        "France"
+      ],
+      "currentClub": null,
+      "height": 197,
+      "foot": "left",
+      "joinedOn": "2026-07-09",
+      "signedFrom": "Leeds United",
+      "contract": "2028-06-30",
+      "marketValue": 6000000
+    },
+    {
+      "id": "192279",
+      "name": "Kepa Arrizabalaga",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/192279-1795554778.jpg",
+      "position": "Goalkeeper",
+      "shirtNumber": 13,
+      "isCaptain": false,
+      "dateOfBirth": "1994-10-03",
+      "age": 32,
+      "nationality": [
+        "Spain"
+      ],
+      "currentClub": null,
+      "height": 188,
+      "foot": "right",
+      "joinedOn": "2025-07-01",
+      "signedFrom": "Chelsea FC",
+      "contract": "2028-06-30",
+      "marketValue": 5000000
+    },
+    {
+      "id": "495666",
+      "name": "William Saliba",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/495666-1718697201.jpg",
+      "position": "Centre-Back",
+      "shirtNumber": 2,
+      "isCaptain": false,
+      "dateOfBirth": "2001-03-24",
+      "age": 25,
+      "nationality": [
+        "France",
+        "Cameroon"
+      ],
+      "currentClub": null,
+      "height": 192,
+      "foot": "right",
+      "joinedOn": "2019-07-25",
+      "signedFrom": "Olympique Marseille",
+      "contract": "2030-06-30",
+      "marketValue": 100000000
+    },
+    {
+      "id": "435338",
+      "name": "Gabriel",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/435338-1684162833.jpg",
+      "position": "Centre-Back",
+      "shirtNumber": 6,
+      "isCaptain": false,
+      "dateOfBirth": "1997-12-19",
+      "age": 28,
+      "nationality": [
+        "Brazil"
+      ],
+      "currentClub": null,
+      "height": 190,
+      "foot": "left",
+      "joinedOn": "2020-09-01",
+      "signedFrom": "LOSC Lille",
+      "contract": "2029-06-30",
+      "marketValue": 75000000
+    },
+    {
+      "id": "659813",
+      "name": "Piero Hincapié",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/659813-1727377918.jpg",
+      "position": "Centre-Back",
+      "shirtNumber": 5,
+      "isCaptain": false,
+      "dateOfBirth": "2002-01-09",
+      "age": 24,
+      "nationality": [
+        "Ecuador"
+      ],
+      "currentClub": null,
+      "height": 183,
+      "foot": "left",
+      "joinedOn": "2026-07-01",
+      "signedFrom": "Bayer 04 Leverkusen",
+      "contract": "2031-06-30",
+      "marketValue": 50000000
+    },
+    {
+      "id": "413403",
+      "name": "Ezri Konsa",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/413403-1700651779.jpg",
+      "position": "Centre-Back",
+      "shirtNumber": 15,
+      "isCaptain": false,
+      "dateOfBirth": "1997-10-23",
+      "age": 29,
+      "nationality": [
+        "England",
+        "DR Congo"
+      ],
+      "currentClub": null,
+      "height": 183,
+      "foot": "right",
+      "joinedOn": "2026-08-21",
+      "signedFrom": "Aston Villa",
+      "contract": "2030-06-30",
+      "marketValue": 50000000
+    },
+    {
+      "id": "646750",
+      "name": "Cristhian Mosquera",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/646750-1749739359.jpg",
+      "position": "Centre-Back",
+      "shirtNumber": 3,
+      "isCaptain": false,
+      "dateOfBirth": "2004-06-27",
+      "age": 22,
+      "nationality": [
+        "Spain",
+        "Colombia"
+      ],
+      "currentClub": null,
+      "height": 191,
+      "foot": "right",
+      "joinedOn": "2025-07-24",
+      "signedFrom": "Valencia CF",
+      "contract": "2030-06-30",
+      "marketValue": 40000000
+    },
+    {
+      "id": "502821",
+      "name": "Riccardo Calafiori",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/502821-1727382174.jpg",
+      "position": "Left-Back",
+      "shirtNumber": 33,
+      "isCaptain": false,
+      "dateOfBirth": "2002-05-19",
+      "age": 24,
+      "nationality": [
+        "Italy"
+      ],
+      "currentClub": null,
+      "height": 188,
+      "foot": "left",
+      "joinedOn": "2024-07-29",
+      "signedFrom": "Bologna FC 1909",
+      "contract": "2029-06-30",
+      "marketValue": 65000000
+    },
+    {
+      "id": "420243",
+      "name": "Jurriën Timber",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/420243-1702413077.jpg",
+      "position": "Right-Back",
+      "shirtNumber": 12,
+      "isCaptain": false,
+      "dateOfBirth": "2001-06-17",
+      "age": 25,
+      "nationality": [
+        "Netherlands",
+        "Curacao"
+      ],
+      "currentClub": null,
+      "height": 179,
+      "foot": "right",
+      "joinedOn": "2023-07-14",
+      "signedFrom": "Ajax Amsterdam",
+      "contract": "2028-06-30",
+      "marketValue": 70000000
+    },
+    {
+      "id": "335721",
+      "name": "Ben White",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/335721-1683275943.jpg",
+      "position": "Right-Back",
+      "shirtNumber": 4,
+      "isCaptain": false,
+      "dateOfBirth": "1997-10-08",
+      "age": 29,
+      "nationality": [
+        "England"
+      ],
+      "currentClub": null,
+      "height": 186,
+      "foot": "right",
+      "joinedOn": "2021-07-30",
+      "signedFrom": "Brighton & Hove Albion",
+      "contract": "2028-06-30",
+      "marketValue": 35000000
+    },
+    {
+      "id": "423440",
+      "name": "Martín Zubimendi",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/423440-1684149419.jpg",
+      "position": "Defensive Midfield",
+      "shirtNumber": 36,
+      "isCaptain": false,
+      "dateOfBirth": "1999-02-02",
+      "age": 27,
+      "nationality": [
+        "Spain"
+      ],
+      "currentClub": null,
+      "height": 181,
+      "foot": "right",
+      "joinedOn": "2025-07-06",
+      "signedFrom": "Real Sociedad",
+      "contract": "2030-06-30",
+      "marketValue": 65000000
+    },
+    {
+      "id": "890721",
+      "name": "Myles Lewis-Skelly",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/890721-1758053582.jpg",
+      "position": "Defensive Midfield",
+      "shirtNumber": 49,
+      "isCaptain": false,
+      "dateOfBirth": "2006-09-26",
+      "age": 20,
+      "nationality": [
+        "England",
+        "Barbados"
+      ],
+      "currentClub": null,
+      "height": 178,
+      "foot": "left",
+      "joinedOn": "2024-07-01",
+      "signedFrom": "Arsenal FC U21",
+      "contract": "2030-06-30",
+      "marketValue": 65000000
+    },
+    {
+      "id": "357662",
+      "name": "Declan Rice",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/357662-1687962936.jpg",
+      "position": "Central Midfield",
+      "shirtNumber": 41,
+      "isCaptain": false,
+      "dateOfBirth": "1999-01-14",
+      "age": 27,
+      "nationality": [
+        "England",
+        "Ireland"
+      ],
+      "currentClub": null,
+      "height": 188,
+      "foot": "right",
+      "joinedOn": "2023-07-15",
+      "signedFrom": "West Ham United",
+      "contract": "2028-06-30",
+      "marketValue": 120000000
+    },
+    {
+      "id": "520624",
+      "name": "Bruno Guimarães",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/520624-1780929894.jpg",
+      "position": "Central Midfield",
+      "shirtNumber": 39,
+      "isCaptain": false,
+      "dateOfBirth": "1997-11-16",
+      "age": 29,
+      "nationality": [
+        "Brazil",
+        "Spain"
+      ],
+      "currentClub": null,
+      "height": 182,
+      "foot": "right",
+      "joinedOn": "2026-08-08",
+      "signedFrom": "Newcastle United",
+      "contract": "2030-06-30",
+      "marketValue": 75000000
+    },
+    {
+      "id": "338424",
+      "name": "Mikel Merino",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/338424-1716803831.jpg",
+      "position": "Central Midfield",
+      "shirtNumber": 23,
+      "isCaptain": false,
+      "dateOfBirth": "1996-06-22",
+      "age": 30,
+      "nationality": [
+        "Spain"
+      ],
+      "currentClub": null,
+      "height": 188,
+      "foot": "left",
+      "joinedOn": "2024-08-27",
+      "signedFrom": "Real Sociedad",
+      "contract": "2028-06-30",
+      "marketValue": 25000000
+    },
+    {
+      "id": "316264",
+      "name": "Martin Ødegaard",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/316264-1782847069.jpg",
+      "position": "Attacking Midfield",
+      "shirtNumber": 8,
+      "isCaptain": true,
+      "dateOfBirth": "1998-12-17",
+      "age": 27,
+      "nationality": [
+        "Norway"
+      ],
+      "currentClub": null,
+      "height": 178,
+      "foot": "left",
+      "joinedOn": "2021-08-20",
+      "signedFrom": "Real Madrid",
+      "contract": "2028-06-30",
+      "marketValue": 80000000
+    },
+    {
+      "id": "479999",
+      "name": "Eberechi Eze",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/479999-1761083931.jpg",
+      "position": "Attacking Midfield",
+      "shirtNumber": 10,
+      "isCaptain": false,
+      "dateOfBirth": "1998-06-29",
+      "age": 28,
+      "nationality": [
+        "England",
+        "Nigeria"
+      ],
+      "currentClub": null,
+      "height": 178,
+      "foot": "right",
+      "joinedOn": "2025-08-23",
+      "signedFrom": "Crystal Palace",
+      "contract": "2029-06-30",
+      "marketValue": 60000000
+    },
+    {
+      "id": "451677",
+      "name": "Christos Tzolis",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/451677-1754510866.jpg",
+      "position": "Left Winger",
+      "shirtNumber": 17,
+      "isCaptain": false,
+      "dateOfBirth": "2002-01-30",
+      "age": 24,
+      "nationality": [
+        "Greece"
+      ],
+      "currentClub": null,
+      "height": 179,
+      "foot": "right",
+      "joinedOn": "2026-07-23",
+      "signedFrom": "Club Brugge KV",
+      "contract": "2031-06-30",
+      "marketValue": 40000000
+    },
+    {
+      "id": "433177",
+      "name": "Bukayo Saka",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/433177-1684155052.jpg",
+      "position": "Right Winger",
+      "shirtNumber": 7,
+      "isCaptain": false,
+      "dateOfBirth": "2001-09-05",
+      "age": 25,
+      "nationality": [
+        "England",
+        "Nigeria"
+      ],
+      "currentClub": null,
+      "height": 178,
+      "foot": "left",
+      "joinedOn": "2019-07-01",
+      "signedFrom": "Arsenal FC U21",
+      "contract": "2030-06-30",
+      "marketValue": 110000000
+    },
+    {
+      "id": "1187629",
+      "name": "Max Dowman",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/1187629-1773914587.jpg",
+      "position": "Right Winger",
+      "shirtNumber": 56,
+      "isCaptain": false,
+      "dateOfBirth": "2009-12-31",
+      "age": 16,
+      "nationality": [
+        "England"
+      ],
+      "currentClub": null,
+      "height": 183,
+      "foot": "left",
+      "joinedOn": "2025-07-01",
+      "signedFrom": "Arsenal FC U18",
+      "contract": null,
+      "marketValue": 50000000
+    },
+    {
+      "id": "503987",
+      "name": "Noni Madueke",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/503987-1788426614.jpg",
+      "position": "Right Winger",
+      "shirtNumber": 20,
+      "isCaptain": false,
+      "dateOfBirth": "2002-03-10",
+      "age": 24,
+      "nationality": [
+        "England",
+        "Nigeria"
+      ],
+      "currentClub": null,
+      "height": 182,
+      "foot": "left",
+      "joinedOn": "2025-07-18",
+      "signedFrom": "Chelsea FC",
+      "contract": "2030-06-30",
+      "marketValue": 45000000
+    },
+    {
+      "id": "309400",
+      "name": "Kai Havertz",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/309400-1782889722.jpg",
+      "position": "Centre-Forward",
+      "shirtNumber": 29,
+      "isCaptain": false,
+      "dateOfBirth": "1999-06-11",
+      "age": 27,
+      "nationality": [
+        "Germany"
+      ],
+      "currentClub": null,
+      "height": 193,
+      "foot": "left",
+      "joinedOn": "2023-07-01",
+      "signedFrom": "Chelsea FC",
+      "contract": "2028-06-30",
+      "marketValue": 60000000
+    },
+    {
+      "id": "325443",
+      "name": "Viktor Gyökeres",
+      "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/325443-1737581896.jpg",
+      "position": "Centre-Forward",
+      "shirtNumber": 14,
+      "isCaptain": false,
+      "dateOfBirth": "1998-06-04",
+      "age": 28,
+      "nationality": [
+        "Sweden",
+        "Hungary"
+      ],
+      "currentClub": null,
+      "height": 189,
+      "foot": "right",
+      "joinedOn": "2025-07-26",
+      "signedFrom": "Sporting CP",
+      "contract": "2030-06-30",
+      "marketValue": 55000000
+    }
+  ]
+}

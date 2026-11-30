@@ -1,0 +1,83 @@
+{
+  "updatedAt": "2026-11-30T04:29:03.552906",
+  "id": "357662",
+  "nationalTeams": [
+    {
+      "id": "3299",
+      "name": "England",
+      "appearances": 82,
+      "goals": 8,
+      "shirtNumber": 4,
+      "isCaptain": false,
+      "debut": "2019-03-22",
+      "lastMatch": "2026-11-15",
+      "status": "current"
+    },
+    {
+      "id": "3509",
+      "name": "Republic of Ireland",
+      "appearances": 3,
+      "goals": 0,
+      "shirtNumber": 4,
+      "isCaptain": false,
+      "debut": "2018-03-23",
+      "lastMatch": "2018-06-02",
+      "status": null
+    },
+    {
+      "id": "21103",
+      "name": "Republic of Ireland U21",
+      "appearances": 5,
+      "goals": 0,
+      "shirtNumber": 6,
+      "isCaptain": false,
+      "debut": "2017-09-05",
+      "lastMatch": "2018-03-27",
+      "status": "former"
+    },
+    {
+      "id": "23102",
+      "name": "Republic of Ireland U19",
+      "appearances": 6,
+      "goals": 0,
+      "shirtNumber": 5,
+      "isCaptain": false,
+      "debut": "2016-09-04",
+      "lastMatch": "2017-03-28",
+      "status": "former"
+    },
+    {
+      "id": "23132",
+      "name": "Republic of Ireland U17",
+      "appearances": 7,
+      "goals": 2,
+      "shirtNumber": 4,
+      "isCaptain": false,
+      "debut": "2015-09-01",
+      "lastMatch": "2016-04-02",
+      "status": "former"
+    },
+    {
+      "id": "30323",
+      "name": "Republic of Ireland U16",
+      "appearances": 2,
+      "goals": 0,
+      "shirtNumber": null,
+      "isCaptain": false,
+      "debut": "2015-02-15",
+      "lastMatch": "2015-02-16",
+      "status": "former"
+    },
+    {
+      "id": "37709",
+      "name": "Republic of Ireland U18",
+      "appearances": 1,
+      "goals": 0,
+      "shirtNumber": 5,
+      "isCaptain": false,
+      "debut": "2016-05-11",
+      "lastMatch": "2016-05-11",
+      "status": "former"
+    }
+  ]
+}

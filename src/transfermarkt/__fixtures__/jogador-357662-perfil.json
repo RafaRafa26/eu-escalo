@@ -1,0 +1,66 @@
+{
+  "updatedAt": "2026-11-30T03:41:14.002481",
+  "id": "357662",
+  "url": "https://www.transfermarkt.com/declan-rice/profil/spieler/357662",
+  "name": "Declan Rice",
+  "fullName": null,
+  "nameInHomeCountry": null,
+  "imageUrl": "https://img.a.transfermarkt.technology/portrait/big/357662-1687962936.jpg",
+  "dateOfBirth": "1999-01-14",
+  "dateOfDeath": null,
+  "placeOfBirth": {
+    "city": "London",
+    "country": "England"
+  },
+  "age": 27,
+  "height": 188,
+  "citizenship": [
+    "England",
+    "Ireland"
+  ],
+  "isRetired": false,
+  "retiredSince": null,
+  "position": {
+    "main": "Central Midfield",
+    "group": "Midfielder",
+    "other": [
+      "Defensive Midfield",
+      "Centre-Back"
+    ]
+  },
+  "foot": "right",
+  "shirtNumber": "#41",
+  "club": {
+    "id": "11",
+    "name": "Arsenal FC",
+    "joined": "2023-07-15",
+    "isCaptain": false,
+    "contractExpires": "2028-06-30",
+    "lastContractRenewal": null,
+    "contractOption": "Option for a further year",
+    "lastClubId": null,
+    "lastClubName": null
+  },
+  "nationalTeam": {
+    "id": "3299",
+    "name": "England",
+    "shirtNumber": null,
+    "isCaptain": false,
+    "debut": "2019-03-22"
+  },
+  "marketValue": 120000000,
+  "marketValueDetails": {
+    "lastUpdated": "2026-06-03",
+    "trend": "unchanged",
+    "previous": {
+      "value": 120000000,
+      "date": "2025-12-09"
+    },
+    "highest": {
+      "value": 120000000,
+      "date": "2026-06-03"
+    }
+  },
+  "agent": null,
+  "outfitter": "adidas"
+}
