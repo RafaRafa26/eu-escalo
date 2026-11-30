@@ -1,0 +1,14 @@
+# segredos
+.env*.local
+.env
+
+# dependências e builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# sistema
+.DS_Store
+*.log
