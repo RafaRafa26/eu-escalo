@@ -47,7 +47,7 @@ erDiagram
 | Decisão | Escolha | Porquê |
 |---|---|---|
 | Fonte de dados | Transfermarkt, via [transfermarkt-api](https://github.com/felipeall/transfermarkt-api) hospedado por nós | Todas as ligas do mundo (essencial para seleções), sem cota, com lesões e valor de mercado. O código pronto já trata bloqueios e erros da fonte |
-| Hospedagem do transfermarkt-api | Fly.io, plano Free (US$ 5 de uso/mês), região Amsterdã, máquina que desliga quando ociosa | Única nuvem onde já vimos o Transfermarkt responder sem bloqueio; acorda em segundos (cabe no tempo limite da Vercel); o repo já traz `fly.toml`. Render dormiria por até minutos; Railway custaria US$ 5/mês |
+| Hospedagem do transfermarkt-api | Fly.io, plano Free (US$ 5 de uso/mês), 1 máquina em IAD (Virgínia, EUA) que desliga quando ociosa | Única nuvem onde já vimos o Transfermarkt responder sem bloqueio; acorda em segundos (cabe no tempo limite da Vercel); o repo já traz `fly.toml`. Render dormiria por até minutos; Railway custaria US$ 5/mês |
 | Scraping de HTML | Descartado | O próprio transfermarkt-api abandonou na v4.0.0: o site bloqueia IPs de nuvem, as estatísticas não vêm no HTML e o layout quebra o parser |
 | Elenco | Snapshot (cópia ao criar) | O elenco é a opinião do usuário, não espelho da realidade |
 | Dados | Importação sob demanda + botão "atualizar" | Poucas requisições à fonte, o que reduz o risco de bloqueio; só busca o que você abre |
