@@ -6,7 +6,7 @@ import type { Banco } from "./banco";
 import { criarBancoDeTeste } from "./banco-de-teste";
 import { salvarImportacao, type Importacao } from "./importacao";
 import type { LinhaJogador } from "./linhas";
-import { buscarTimeComElenco } from "./times";
+import { buscarTimeComElenco, listarTimes } from "./times";
 
 const premier = { id_tm: "GB1", nome: "Premier League", pais: "England", temporada_atual: "2026" };
 const arsenal = { id_tm: "11", liga_id: "GB1", nome: "Arsenal FC", escudo_url: "https://exemplo/11.png" };
@@ -173,5 +173,19 @@ describe("salvarImportacao + buscarTimeComElenco", () => {
   it("time sem liga conhecida é importado e lido com liga null", async () => {
     await salvarImportacao(banco, { liga: null, time: { ...arsenal, liga_id: null }, jogadores: [] });
     expect((await buscarTimeComElenco(banco, "11"))?.time.liga).toBeNull();
+  });
+
+  it("listarTimes resume os times importados por nome, com total de jogadores", async () => {
+    expect(await listarTimes(banco)).toEqual([]);
+    await salvarImportacao(banco, importacaoArsenal);
+    await salvarImportacao(banco, {
+      liga: null,
+      time: { id_tm: "631", liga_id: null, nome: "Chelsea FC", escudo_url: null },
+      jogadores: [],
+    });
+    expect(await listarTimes(banco)).toEqual([
+      { id_tm: "11", nome: "Arsenal FC", escudo_url: "https://exemplo/11.png", liga_nome: "Premier League", total_jogadores: 24 },
+      { id_tm: "631", nome: "Chelsea FC", escudo_url: null, liga_nome: null, total_jogadores: 0 },
+    ]);
   });
 });

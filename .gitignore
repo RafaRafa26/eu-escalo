@@ -20,6 +20,9 @@ next-env.d.ts
 # vercel
 .vercel
 
+# banco local de desenvolvimento (DATABASE_URL=pglite:./.pglite)
+/.pglite
+
 # sistema e logs
 .DS_Store
 *.pem

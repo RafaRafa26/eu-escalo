@@ -57,3 +57,25 @@ export async function buscarTimeComElenco(banco: Banco, timeId: string): Promise
     jogadores,
   };
 }
+
+export type ResumoTime = {
+  id_tm: string;
+  nome: string;
+  escudo_url: string | null;
+  liga_nome: string | null;
+  total_jogadores: number;
+};
+
+/** Times já importados, por nome. Só lê o banco: nenhuma chamada à fonte. */
+export async function listarTimes(banco: Banco): Promise<ResumoTime[]> {
+  return banco.consultar<ResumoTime>({
+    text: `
+      select t.id_tm, t.nome, t.escudo_url, l.nome as liga_nome, count(j.id_tm)::int as total_jogadores
+      from time t
+      left join liga l on l.id_tm = t.liga_id
+      left join jogador j on j.time_atual_id = t.id_tm
+      group by t.id_tm, l.nome
+      order by t.nome`,
+    params: [],
+  });
+}
