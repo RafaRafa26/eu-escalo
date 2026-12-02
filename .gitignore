@@ -1,14 +1,26 @@
-# segredos
-.env*.local
-.env
+# segredos: .env.local e afins nunca vão para o Git
+.env*
+!.env.example
 
-# dependências e builds
-node_modules/
-.next/
-out/
-dist/
-coverage/
+# dependências
+/node_modules
+/.pnp
+.pnp.*
 
-# sistema
+# testes
+/coverage
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# vercel
+.vercel
+
+# sistema e logs
 .DS_Store
+*.pem
 *.log
