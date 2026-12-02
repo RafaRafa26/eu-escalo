@@ -56,6 +56,11 @@ erDiagram
 | Login | Nenhum por enquanto | Uso pessoal. Ver risco 2 antes do deploy |
 | Regras de negócio | Funções puras em `src/domain/elenco.ts` + constraints no banco | Lugar único, testável, nunca dentro de componente de tela |
 | Acesso à fonte | Só no servidor (Server Actions / Route Handlers) | O navegador nunca fala com a fonte; a URL do serviço fica em variável de ambiente |
+| Importar | Só por clique ("Abrir time" é uma Server Action); páginas só leem o banco | Pré-carregamento de links do Next nunca dispara importação sem querer |
+| Limite do serviço (2 req/3 s) | O cliente espera o `Retry-After` (até 5 s) e tenta de novo uma vez | Busca + perfil + elenco passam do limite; sem isso, "Abrir time" logo após buscar falhava |
+| Proteção (risco 2) | HTTP Basic Auth com senha única em `APP_SENHA`, em `src/proxy.ts` e de novo dentro de cada Server Action | Sem tela de login; o Next 16 recomenda checar o acesso também nas ações. Sem `APP_SENHA`, produção fica fechada |
+| Banco local de desenvolvimento | `DATABASE_URL=pglite:./.pglite` (Postgres embutido, migrações automáticas), recusado em produção | Rodar e testar sem o Neon; os testes usam o mesmo PGlite em memória |
+| Jogador que saiu do time real | Fica com `time_atual_id` vazio, não é apagado | Pode estar nos seus elencos (regra 6) |
 
 ## Stack
 Next.js (App Router) + Neon (Postgres) + Vercel. Serviço transfermarkt-api (Python/Docker) hospedado à parte no Fly.io, a partir de um fork em `RafaRafa26/transfermarkt-api`. Neon acessado só no servidor, pela connection string em `DATABASE_URL`, que nunca vai para o navegador nem para o Git (o Neon não expõe API pública do banco, então não há RLS a configurar). Testes de regras com Vitest.
@@ -78,6 +83,9 @@ scripts/         ← scripts avulsos (ex.: captura de fixtures)
 4. **Termos de uso:** a licença MIT do transfermarkt-api cobre o código, não os dados. Uso pessoal tem risco baixo; reavaliar antes da Fase 7 (link público).
 5. **Dupla nacionalidade:** a fonte dá uma lista de nacionalidades (ex.: Argentina e Espanha). Decidir na Fase 5 se a regra 5 aceita qualquer nacionalidade da lista ou só a principal.
 6. **Custo de uma importação:** cada chamada ao nosso serviço pode virar várias requisições ao Transfermarkt. Medir na Fase 0 e espaçar as importações em lote (ex.: liga inteira).
+7. **Elenco real com mais de 30 jogadores (decisão pendente):** a regra 7 manda copiar o elenco real e a regra 2 limita a 30. Hoje a criação é recusada com mensagem quando o elenco real passa de 30.
+8. **Limite do serviço na Fase 4:** estatísticas e lesões custam ~2 chamadas por jogador; com 2 req/3 s, um elenco leva ~1,5 min. Rever a proteção do serviço antes da Fase 4.
+9. **Fly sem cartão:** o app no Fly roda com o crédito inicial de US$ 1; quando acabar, a importação para (o que já está no banco continua).
 
 ## Sequência de build
 
@@ -108,10 +116,14 @@ scripts/         ← scripts avulsos (ex.: captura de fixtures)
 **Tarefas:** subir nossa instância do transfermarkt-api no Fly.io; criar projeto Next.js + Neon; tabelas `liga`, `time`, `jogador`; server action "importar time" (busca na fonte se não estiver no banco: perfil do clube + elenco = 2 chamadas, e a liga vem junto no perfil); página `/times/[id]` listando jogadores; deploy na Vercel com variáveis de ambiente e proteção por senha (risco 2).
 **Pronto quando:** em produção, abrir um time pela primeira vez mostra o elenco real; recarregar a página **não** faz chamada à fonte (ver no log).
 
+**Estado (02/12/2026):** código pronto e testado localmente (navegador automatizado: abrir o Arsenal faz 2 chamadas, recarregar faz 0). Falta o deploy na Vercel para fechar a fase.
+
 ### Fase 2 — Criar e editar elenco de clube
 **Objetivo:** montar o primeiro elenco dos sonhos.
 **Tarefas:** tabelas `elenco` e `elenco_jogador`; `src/domain/elenco.ts` com as regras 1–4 e 7 + testes; botão "criar elenco a partir deste time"; tela do elenco com titulares/reservas, liberar jogador e alternar papel; selo "incompleto".
 **Pronto quando:** dá para criar um elenco, liberar 3 jogadores, definir 11 titulares com 1 goleiro, e as tentativas inválidas (31º jogador, 12º titular, 2º goleiro titular) são bloqueadas com mensagem. Testes das regras passando.
+
+**Estado (02/12/2026):** código pronto, demonstrado localmente no navegador (criar, liberar 3, 11 titulares com 1 goleiro; 2º goleiro, 12º titular e 11º sem goleiro bloqueados com mensagem). O 31º jogador é bloqueado pela regra (testes), mas só terá tela na Fase 3 (Contratar). Falta aplicar a migração `0002` no Neon e conferir em produção; risco 7 aguarda decisão.
 
 ### Fase 3 — Contratar
 **Objetivo:** trazer jogadores de qualquer time.
