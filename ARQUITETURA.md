@@ -49,6 +49,8 @@ erDiagram
 | Fonte de dados | Transfermarkt, via [transfermarkt-api](https://github.com/felipeall/transfermarkt-api) hospedado por nós | Todas as ligas do mundo (essencial para seleções), sem cota, com lesões e valor de mercado. O código pronto já trata bloqueios e erros da fonte |
 | Hospedagem do transfermarkt-api | Fly.io, plano Free (US$ 5 de uso/mês), 1 máquina em IAD (Virgínia, EUA) que desliga quando ociosa | Única nuvem onde já vimos o Transfermarkt responder sem bloqueio; acorda em segundos (cabe no tempo limite da Vercel); o repo já traz `fly.toml`. Render dormiria por até minutos; Railway custaria US$ 5/mês |
 | Scraping de HTML | Descartado | O próprio transfermarkt-api abandonou na v4.0.0: o site bloqueia IPs de nuvem, as estatísticas não vêm no HTML e o layout quebra o parser |
+| Banco | Neon (Postgres), plano Free, região AWS US East | Só usamos o Postgres. O Neon religa sozinho em menos de 1 s depois de ocioso, enquanto o Supabase Free pausa o projeto após 7 dias sem uso. Sem API pública do banco, a segurança fica mais simples |
+| Migrações | Arquivos SQL numerados em `migrations/`, aplicados à mão no SQL Editor do Neon, cada um numa transação e registrado na tabela `migracao` | Versionado no Git e sem dar à sessão uma credencial com acesso à conta. A tabela `migracao` mostra o que já foi aplicado |
 | Elenco | Snapshot (cópia ao criar) | O elenco é a opinião do usuário, não espelho da realidade |
 | Dados | Importação sob demanda + botão "atualizar" | Poucas requisições à fonte, o que reduz o risco de bloqueio; só busca o que você abre |
 | Login | Nenhum por enquanto | Uso pessoal. Ver risco 2 antes do deploy |
@@ -56,15 +58,16 @@ erDiagram
 | Acesso à fonte | Só no servidor (Server Actions / Route Handlers) | O navegador nunca fala com a fonte; a URL do serviço fica em variável de ambiente |
 
 ## Stack
-Next.js (App Router) + Supabase (Postgres) + Vercel. Serviço transfermarkt-api (Python/Docker) hospedado à parte no Fly.io, a partir de um fork em `RafaRafa26/transfermarkt-api`. Supabase acessado só no servidor; RLS ligado sem políticas para bloquear acesso anônimo direto. Testes de regras com Vitest.
+Next.js (App Router) + Neon (Postgres) + Vercel. Serviço transfermarkt-api (Python/Docker) hospedado à parte no Fly.io, a partir de um fork em `RafaRafa26/transfermarkt-api`. Neon acessado só no servidor, pela connection string em `DATABASE_URL`, que nunca vai para o navegador nem para o Git (o Neon não expõe API pública do banco, então não há RLS a configurar). Testes de regras com Vitest.
 
 Organização:
 ```
 src/
   domain/        ← regras de negócio puras (elenco.ts) + testes
   transfermarkt/ ← cliente do transfermarkt-api e mapeamento resposta → tabelas
-  db/            ← queries ao Supabase
+  db/            ← queries ao Neon (SQL com parâmetros)
   app/           ← telas e server actions (só orquestram, sem regra)
+migrations/      ← mudanças no banco, em SQL numerado (0001_…, 0002_…)
 scripts/         ← scripts avulsos (ex.: captura de fixtures)
 ```
 
@@ -101,8 +104,8 @@ scripts/         ← scripts avulsos (ex.: captura de fixtures)
 - **Bloqueio (risco 1):** a instância pública roda no Fly.io (nuvem) e respondeu sem bloqueio, um bom sinal. A confirmação definitiva vem na Fase 1, com a nossa instância.
 
 ### Fase 1 — Walking skeleton: um time real na tela, em produção
-**Objetivo:** provar Next.js → transfermarkt-api → Supabase → Vercel de ponta a ponta.
-**Tarefas:** subir nossa instância do transfermarkt-api no Fly.io; criar projeto Next.js + Supabase; tabelas `liga`, `time`, `jogador`; server action "importar time" (busca na fonte se não estiver no banco); página `/times/[id]` listando jogadores; deploy na Vercel com variáveis de ambiente e proteção por senha (risco 2).
+**Objetivo:** provar Next.js → transfermarkt-api → Neon → Vercel de ponta a ponta.
+**Tarefas:** subir nossa instância do transfermarkt-api no Fly.io; criar projeto Next.js + Neon; tabelas `liga`, `time`, `jogador`; server action "importar time" (busca na fonte se não estiver no banco: perfil do clube + elenco = 2 chamadas, e a liga vem junto no perfil); página `/times/[id]` listando jogadores; deploy na Vercel com variáveis de ambiente e proteção por senha (risco 2).
 **Pronto quando:** em produção, abrir um time pela primeira vez mostra o elenco real; recarregar a página **não** faz chamada à fonte (ver no log).
 
 ### Fase 2 — Criar e editar elenco de clube
