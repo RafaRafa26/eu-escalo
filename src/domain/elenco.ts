@@ -80,11 +80,17 @@ export function definirPapel(elenco: Elenco, jogadorId: string, papel: Papel): R
   return ok({ membros: elenco.membros.map((m) => (m.jogadorId === jogadorId ? { ...m, papel } : m)) });
 }
 
+export type Situacao = { completo: boolean; pendencias: string[] };
+
 /** Regra 4: o elenco salva incompleto; aqui só dizemos o que falta. */
-export function situacao(elenco: Elenco): { completo: boolean; pendencias: string[] } {
+export function situacao(elenco: Elenco): Situacao {
+  return situacaoPorContagem(titulares(elenco).length, goleirosTitulares(elenco).length);
+}
+
+/** A mesma regra 4 a partir das contagens (ex.: lista de elencos, que não carrega os membros). */
+export function situacaoPorContagem(totalTitulares: number, totalGoleirosTitulares: number): Situacao {
   const pendencias: string[] = [];
-  const total = titulares(elenco).length;
-  if (total < MAX_TITULARES) pendencias.push(`${total} de ${MAX_TITULARES} titulares`);
-  if (goleirosTitulares(elenco).length === 0) pendencias.push("sem goleiro titular");
+  if (totalTitulares < MAX_TITULARES) pendencias.push(`${totalTitulares} de ${MAX_TITULARES} titulares`);
+  if (totalGoleirosTitulares === 0) pendencias.push("sem goleiro titular");
   return { completo: pendencias.length === 0, pendencias };
 }

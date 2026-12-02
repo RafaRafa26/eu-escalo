@@ -1,14 +1,12 @@
-// Fotos vêm direto do Transfermarkt; <img> simples evita a cota de otimização de imagens da Vercel.
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import type { Posicao } from "@/domain/posicao";
 import { obterBanco } from "@/db/conexao";
-import type { LinhaJogador } from "@/db/linhas";
 import { buscarTimeComElenco } from "@/db/times";
 import { BotaoImportar } from "../../componentes/BotaoImportar";
 import { Escudo } from "../../componentes/Escudo";
+import { FormCriarElenco } from "../../componentes/FormCriarElenco";
+import { GRUPOS, LinhaDoJogador } from "../../componentes/Jogador";
 
 export default function PaginaDoTime({ params }: PageProps<"/times/[id]">) {
   return (
@@ -17,14 +15,6 @@ export default function PaginaDoTime({ params }: PageProps<"/times/[id]">) {
     </Suspense>
   );
 }
-
-const GRUPOS: { posicao: Posicao | null; titulo: string }[] = [
-  { posicao: "GOL", titulo: "Goleiros" },
-  { posicao: "DEF", titulo: "Defensores" },
-  { posicao: "MEI", titulo: "Meio-campistas" },
-  { posicao: "ATA", titulo: "Atacantes" },
-  { posicao: null, titulo: "Sem posição" },
-];
 
 async function ElencoDoTime({ params }: { params: PageProps<"/times/[id]">["params"] }) {
   const { id } = await params;
@@ -58,6 +48,8 @@ async function ElencoDoTime({ params }: { params: PageProps<"/times/[id]">["para
         </div>
       </div>
 
+      <FormCriarElenco timeId={time.id_tm} nomeSugerido={`${time.nome} dos sonhos`} />
+
       {GRUPOS.map(({ posicao, titulo }) => {
         const doGrupo = jogadores.filter((j) => j.posicao === posicao);
         if (doGrupo.length === 0) return null;
@@ -79,34 +71,5 @@ async function ElencoDoTime({ params }: { params: PageProps<"/times/[id]">["para
         ← Voltar para os times
       </Link>
     </>
-  );
-}
-
-function idade(nascimento: string | null): number | null {
-  if (!nascimento) return null;
-  const [ano, mes, dia] = nascimento.split("-").map(Number);
-  const hoje = new Date();
-  const fezAniversario = hoje.getMonth() + 1 > mes || (hoje.getMonth() + 1 === mes && hoje.getDate() >= dia);
-  return hoje.getFullYear() - ano - (fezAniversario ? 0 : 1);
-}
-
-function LinhaDoJogador({ jogador }: { jogador: LinhaJogador }) {
-  const anos = idade(jogador.nascimento);
-  return (
-    <li className="flex items-center gap-3 px-4 py-2">
-      {jogador.foto_url ? (
-        <img src={jogador.foto_url} alt="" width={36} height={36} loading="lazy" className="size-9 rounded-full object-cover" />
-      ) : (
-        <span className="size-9 rounded-full bg-zinc-200 dark:bg-zinc-800" aria-hidden />
-      )}
-      <div className="flex-1">
-        <p className="font-medium">{jogador.nome}</p>
-        <p className="text-sm text-zinc-500">
-          {[jogador.posicao_detalhada, anos !== null ? `${anos} anos` : null, jogador.nacionalidades.join(" / ")]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      </div>
-    </li>
   );
 }
