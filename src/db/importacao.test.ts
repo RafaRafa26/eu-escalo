@@ -33,7 +33,7 @@ beforeAll(async () => {
   banco = await criarBancoDeTeste();
 });
 beforeEach(async () => {
-  await banco.pg.exec("truncate jogador, time, liga");
+  await banco.pg.exec("truncate jogador, time, liga cascade");
 });
 
 describe("salvarImportacao + buscarTimeComElenco", () => {
