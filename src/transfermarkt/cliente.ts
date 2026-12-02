@@ -19,10 +19,16 @@ export class ErroTransfermarkt extends Error {
 type Opcoes = {
   baseUrl?: string; // padrão: process.env.TM_API_URL
   fetch?: typeof fetch; // injetável nos testes
+  esperar?: (ms: number) => Promise<void>; // injetável nos testes
 };
 
 // A máquina no Fly pode estar desligada e levar alguns segundos para acordar.
 const TEMPO_LIMITE_MS = 30_000;
+// Nosso serviço aceita 2 requisições a cada 3 s. Uma busca seguida de "abrir time" passa disso;
+// se a espera pedida for curta, esperamos e tentamos uma vez mais em vez de mostrar erro.
+const ESPERA_MAXIMA_LIMITE_S = 5;
+
+const esperarPadrao = (ms: number) => new Promise<void>((resolver) => setTimeout(resolver, ms));
 
 async function chamar<T>(caminho: string, oQue: string, opcoes: Opcoes = {}): Promise<T> {
   const baseUrl = opcoes.baseUrl ?? process.env.TM_API_URL;
@@ -34,17 +40,16 @@ async function chamar<T>(caminho: string, oQue: string, opcoes: Opcoes = {}): Pr
   }
   const url = baseUrl.replace(/\/+$/, "") + caminho;
   const fetcher = opcoes.fetch ?? fetch;
+  const esperar = opcoes.esperar ?? esperarPadrao;
 
-  // Toda chamada à fonte aparece no log: assim dá para ver que reabrir um time não chama a fonte.
-  console.info(`[transfermarkt] GET ${caminho}`);
-  let resposta: Response;
-  try {
-    resposta = await fetcher(url, {
-      headers: { accept: "application/json" },
-      signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
-    });
-  } catch (erro) {
-    throw new ErroTransfermarkt("fonte_indisponivel", `Não foi possível falar com o Transfermarkt: ${String(erro)}`);
+  let resposta = await requisitar(url, caminho, fetcher);
+  if (resposta.status === 429) {
+    const espera = Number(resposta.headers.get("retry-after"));
+    if (Number.isFinite(espera) && espera > 0 && espera <= ESPERA_MAXIMA_LIMITE_S) {
+      console.info(`[transfermarkt] limite atingido; nova tentativa em ${espera} s`);
+      await esperar(espera * 1000);
+      resposta = await requisitar(url, caminho, fetcher);
+    }
   }
 
   if (resposta.status === 404) {
@@ -61,6 +66,19 @@ async function chamar<T>(caminho: string, oQue: string, opcoes: Opcoes = {}): Pr
     throw new ErroTransfermarkt("fonte_indisponivel", `O Transfermarkt respondeu ${resposta.status} para ${caminho}.`);
   }
   return (await resposta.json()) as T;
+}
+
+async function requisitar(url: string, caminho: string, fetcher: typeof fetch): Promise<Response> {
+  // Toda chamada à fonte aparece no log: assim dá para ver que reabrir um time não chama a fonte.
+  console.info(`[transfermarkt] GET ${caminho}`);
+  try {
+    return await fetcher(url, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
+    });
+  } catch (erro) {
+    throw new ErroTransfermarkt("fonte_indisponivel", `Não foi possível falar com o Transfermarkt: ${String(erro)}`);
+  }
 }
 
 export function buscarElenco(timeId: string, opcoes?: Opcoes): Promise<ElencoTM> {

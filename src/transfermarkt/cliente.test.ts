@@ -44,12 +44,33 @@ describe("buscarElenco", () => {
     expect(erro.message).toBe("Time 999 não encontrado no Transfermarkt.");
   });
 
-  // Caso 9: limite de requisições
-  it("429 vira erro de limite com o tempo de espera", async () => {
-    const fetch = fetchFalso(new Response(null, { status: 429, headers: { "retry-after": "3" } }));
-    const erro = await buscarElenco("11", { baseUrl: BASE, fetch }).catch((e) => e);
+  // Limite de requisições (429)
+  const limite = (segundos: string) => new Response(null, { status: 429, headers: { "retry-after": segundos } });
+
+  it("429 com espera curta: espera o Retry-After e tenta de novo com sucesso", async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(limite("2")).mockResolvedValueOnce(Response.json(elencoArsenal));
+    const esperar = vi.fn(async () => {});
+    const elenco = await buscarElenco("11", { baseUrl: BASE, fetch, esperar });
+    expect(elenco.players).toHaveLength(elencoArsenal.players.length);
+    expect(esperar).toHaveBeenCalledWith(2000);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("429 duas vezes seguidas vira erro de limite, sem terceira tentativa", async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(limite("3")).mockResolvedValueOnce(limite("3"));
+    const erro = await buscarElenco("11", { baseUrl: BASE, fetch, esperar: async () => {} }).catch((e) => e);
     expect(erro.tipo).toBe("limite");
     expect(erro.message).toContain("3 segundos");
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("429 com espera longa (> 5 s) vira erro na hora, sem esperar", async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(limite("60"));
+    const esperar = vi.fn(async () => {});
+    const erro = await buscarElenco("11", { baseUrl: BASE, fetch, esperar }).catch((e) => e);
+    expect(erro.tipo).toBe("limite");
+    expect(esperar).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it("503 da fonte vira 'fonte indisponível'", async () => {

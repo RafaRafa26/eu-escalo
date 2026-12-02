@@ -2,8 +2,10 @@ import { criarBancoNeon, type Banco } from "./banco";
 
 const PREFIXO_PGLITE = "pglite:";
 
-// Uma instância por processo no modo PGlite (abrir a pasta duas vezes corromperia os dados).
-let pgliteLocal: Promise<Banco> | undefined;
+// Uma única instância por processo no modo PGlite: abrir a mesma pasta duas vezes daria
+// duas cópias do banco (e corromperia os dados). Fica em globalThis porque o Next pode
+// carregar este módulo mais de uma vez (ex.: páginas e Server Actions em pacotes separados).
+const global = globalThis as typeof globalThis & { __euEscaloPglite?: Promise<Banco> };
 
 /**
  * Banco do app, conforme DATABASE_URL:
@@ -16,10 +18,10 @@ export async function obterBanco(): Promise<Banco> {
     if (process.env.NODE_ENV === "production") {
       throw new Error("DATABASE_URL com pglite: só é permitida em desenvolvimento.");
     }
-    pgliteLocal ??= import("./banco-pglite").then(({ criarBancoPglite }) =>
+    global.__euEscaloPglite ??= import("./banco-pglite").then(({ criarBancoPglite }) =>
       criarBancoPglite(url.slice(PREFIXO_PGLITE.length)),
     );
-    return pgliteLocal;
+    return global.__euEscaloPglite;
   }
   return criarBancoNeon(url);
 }
