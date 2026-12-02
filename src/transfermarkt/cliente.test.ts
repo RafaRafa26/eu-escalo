@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import elencoArsenal from "./__fixtures__/time-11-elenco.json";
-import { buscarElenco, ErroTransfermarkt } from "./cliente";
+import { buscarElenco, buscarPerfilTime, buscarTimesPorNome, ErroTransfermarkt } from "./cliente";
 
 const BASE = "https://exemplo.fly.dev";
 
@@ -64,5 +64,19 @@ describe("buscarElenco", () => {
     }) as unknown as typeof globalThis.fetch;
     const erro = await buscarElenco("11", { baseUrl: BASE, fetch }).catch((e) => e);
     expect(erro.tipo).toBe("fonte_indisponivel");
+  });
+});
+
+describe("buscarPerfilTime e buscarTimesPorNome", () => {
+  it("chama /clubs/{id}/profile", async () => {
+    const fetch = fetchFalso(Response.json({ id: "11" }));
+    await buscarPerfilTime("11", { baseUrl: BASE, fetch });
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/clubs/11/profile`);
+  });
+
+  it("codifica o nome na busca (espaços e acentos)", async () => {
+    const fetch = fetchFalso(Response.json({ results: [] }));
+    await buscarTimesPorNome("São Paulo", { baseUrl: BASE, fetch });
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/clubs/search/S%C3%A3o%20Paulo`);
   });
 });

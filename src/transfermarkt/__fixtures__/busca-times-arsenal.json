@@ -1,0 +1,88 @@
+{
+  "updatedAt": "2026-12-02T04:20:06.343875",
+  "query": "arsenal",
+  "pageNumber": 1,
+  "lastPageNumber": 8,
+  "results": [
+    {
+      "id": "11",
+      "url": "/arsenal-fc/startseite/verein/11",
+      "name": "Arsenal FC",
+      "country": "England",
+      "squad": 24,
+      "marketValue": 1376000000
+    },
+    {
+      "id": "41571",
+      "url": "/arsenal-fc-uefa-u19/startseite/verein/41571",
+      "name": "Arsenal FC UEFA U19",
+      "country": "England",
+      "squad": 38,
+      "marketValue": 59300000
+    },
+    {
+      "id": "9249",
+      "url": "/arsenal-fc-u21/startseite/verein/9249",
+      "name": "Arsenal FC U21",
+      "country": "England",
+      "squad": 20,
+      "marketValue": 12650000
+    },
+    {
+      "id": "3729",
+      "url": "/arsenal-tula/startseite/verein/3729",
+      "name": "Arsenal Tula",
+      "country": "Russia",
+      "squad": 26,
+      "marketValue": 8425000
+    },
+    {
+      "id": "19077",
+      "url": "/fk-arsenal-ceska-lipa/startseite/verein/19077",
+      "name": "FK Arsenal Ceska Lipa",
+      "country": "Czech Republic",
+      "squad": 30,
+      "marketValue": 2835000
+    },
+    {
+      "id": "72822",
+      "url": "/arsenal-dzerzhinsk/startseite/verein/72822",
+      "name": "Arsenal Dzerzhinsk",
+      "country": "Belarus",
+      "squad": 23,
+      "marketValue": 2425000
+    },
+    {
+      "id": "37989",
+      "url": "/arsenal-tivat/startseite/verein/37989",
+      "name": "Arsenal Tivat",
+      "country": "Montenegro",
+      "squad": 24,
+      "marketValue": 1455000
+    },
+    {
+      "id": "4093",
+      "url": "/taranto-ss/startseite/verein/4093",
+      "name": "Taranto SS",
+      "country": "Italy",
+      "squad": 31,
+      "marketValue": 10000
+    },
+    {
+      "id": "4673",
+      "url": "/arsenal-fc/startseite/verein/4673",
+      "name": "Arsenal FC",
+      "country": "Argentina",
+      "squad": 28,
+      "marketValue": null
+    },
+    {
+      "id": "5679",
+      "url": "/arsenal-fc-u18/startseite/verein/5679",
+      "name": "Arsenal FC U18",
+      "country": "England",
+      "squad": 26,
+      "marketValue": null
+    }
+  ]
+}

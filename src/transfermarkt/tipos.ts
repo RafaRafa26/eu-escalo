@@ -15,3 +15,27 @@ export type ElencoTM = {
   players: JogadorDoElencoTM[];
   updatedAt: string;
 };
+
+export type PerfilTimeTM = {
+  id: string;
+  name: string | null;
+  image: string | null;
+  league: { id: string; name: string | null; countryName: string | null } | null;
+  updatedAt: string;
+};
+
+export type ResultadoBuscaTimeTM = {
+  id: string;
+  name: string;
+  country: string | null;
+  squad: number | null;
+  marketValue: number | null;
+};
+
+export type BuscaTimesTM = {
+  query: string;
+  pageNumber: number;
+  lastPageNumber: number;
+  results: ResultadoBuscaTimeTM[];
+  updatedAt: string;
+};

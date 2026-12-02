@@ -60,6 +60,8 @@ console.log(`Fonte: ${BASE_URL}\n`);
 
 const liga = await capturar(`/competitions/${LIGA_ID}/clubs`, `liga-${LIGA_ID}-clubes.json`);
 const elenco = await capturar(`/clubs/${timeId}/players`, `time-${timeId}-elenco.json`);
+await capturar(`/clubs/${timeId}/profile`, `time-${timeId}-perfil.json`);
+await capturar(`/clubs/search/arsenal`, `busca-times-arsenal.json`);
 
 const jogadorId =
   jogadorArg ??

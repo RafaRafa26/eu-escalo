@@ -1,4 +1,4 @@
-import type { ElencoTM } from "./tipos";
+import type { BuscaTimesTM, ElencoTM, PerfilTimeTM } from "./tipos";
 
 export type TipoErroTransfermarkt =
   | "configuracao" // TM_API_URL ausente
@@ -35,6 +35,8 @@ async function chamar<T>(caminho: string, oQue: string, opcoes: Opcoes = {}): Pr
   const url = baseUrl.replace(/\/+$/, "") + caminho;
   const fetcher = opcoes.fetch ?? fetch;
 
+  // Toda chamada à fonte aparece no log: assim dá para ver que reabrir um time não chama a fonte.
+  console.info(`[transfermarkt] GET ${caminho}`);
   let resposta: Response;
   try {
     resposta = await fetcher(url, {
@@ -63,4 +65,13 @@ async function chamar<T>(caminho: string, oQue: string, opcoes: Opcoes = {}): Pr
 
 export function buscarElenco(timeId: string, opcoes?: Opcoes): Promise<ElencoTM> {
   return chamar<ElencoTM>(`/clubs/${encodeURIComponent(timeId)}/players`, `Time ${timeId}`, opcoes);
+}
+
+export function buscarPerfilTime(timeId: string, opcoes?: Opcoes): Promise<PerfilTimeTM> {
+  return chamar<PerfilTimeTM>(`/clubs/${encodeURIComponent(timeId)}/profile`, `Time ${timeId}`, opcoes);
+}
+
+/** Busca times pelo nome na fonte (1ª página, até 10 resultados). */
+export function buscarTimesPorNome(nome: string, opcoes?: Opcoes): Promise<BuscaTimesTM> {
+  return chamar<BuscaTimesTM>(`/clubs/search/${encodeURIComponent(nome)}`, `Busca "${nome}"`, opcoes);
 }

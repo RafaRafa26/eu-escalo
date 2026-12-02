@@ -1,0 +1,93 @@
+{
+  "updatedAt": "2026-12-02T04:20:04.015325",
+  "id": "11",
+  "url": "/arsenal-fc/startseite/verein/11",
+  "name": "Arsenal FC",
+  "officialName": "Arsenal Football Club",
+  "shortName": "Arsenal",
+  "abbreviation": "ARS",
+  "clubCode": "ARS",
+  "image": "https://img.a.transfermarkt.technology/wappen/big/11.png?lm=1789459167",
+  "addressLine1": "Highbury House, 75 Drayton Park",
+  "addressLine2": "N5 1BU London",
+  "addressLine3": "England",
+  "colors": [
+    "#EF0107",
+    "#FFFFFF",
+    "#9C824A"
+  ],
+  "stadiumName": "Emirates Stadium",
+  "stadiumSeats": 60704,
+  "stadium": {
+    "id": "412",
+    "name": "Emirates Stadium",
+    "capacity": 60704,
+    "internationalCapacity": 60704,
+    "website": null,
+    "addressLine1": "Hornsey Road",
+    "addressLine2": "N5 1BU London",
+    "countryId": "189",
+    "countryName": "England",
+    "latitude": 51.5548885,
+    "longitude": -0.108438,
+    "buildYear": 2006,
+    "renovationYear": null,
+    "fieldLength": 105,
+    "fieldWidth": 68,
+    "fieldSurface": "Hybridrasen",
+    "images": [
+      "https://img.a.transfermarkt.technology/foto/newsansicht/fc-arsenal-emirates-stadium-1632053895-71316.jpg",
+      "https://img.a.transfermarkt.technology/foto/newsansicht/emirates-stadium-arsenal-stadion-1585057656-34663.jpg",
+      "https://img.a.transfermarkt.technology/foto/newsansicht/emirates-stadium-1488297431-9397.jpg"
+    ]
+  },
+  "currentMarketValue": 1376000000,
+  "confederation": null,
+  "coach": {
+    "id": "47620",
+    "name": "Mikel Arteta",
+    "since": "2019-12-22"
+  },
+  "squad": {
+    "size": 24,
+    "averageAge": 26.7,
+    "foreigners": 16,
+    "nationalTeamPlayers": 21,
+    "domesticPlayers": 8,
+    "averageMarketValue": 57333332,
+    "acquisitionValue": 1007267000,
+    "top18PlayersMarketValue": 1186000000,
+    "top18SharePercentage": 86.19
+  },
+  "league": {
+    "id": "GB1",
+    "name": "Premier League",
+    "countryId": "189",
+    "countryName": "England",
+    "tier": "First Tier"
+  },
+  "historicalCrests": [
+    "https://img.a.transfermarkt.technology/wappen/big/11.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911993.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911988.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911991.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911976.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911978.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911973.png?lm=1789459167",
+    "https://img.a.transfermarkt.technology/wappen/big/11_1400911968.png?lm=1789459167"
+  ],
+  "historicalNames": [
+    {
+      "name": "Woolwich Arsenal",
+      "shortName": "Woolwich Arsenal",
+      "abbreviation": "WAFC",
+      "seasonId": "1913"
+    },
+    {
+      "name": "Royal Arsenal",
+      "shortName": "Royal Arsenal",
+      "abbreviation": null,
+      "seasonId": "1892"
+    }
+  ]
+}
